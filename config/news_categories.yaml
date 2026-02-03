@@ -1,0 +1,181 @@
+# News Category Classification Rules
+
+categories:
+  stock:
+    emoji: "📈"
+    display_name: "Stock Market"
+    keywords:
+      - stock
+      - stocks
+      - equity
+      - equities
+      - S&P 500
+      - Dow Jones
+      - NASDAQ
+      - NYSE
+      - share price
+      - market rally
+      - market selloff
+      - IPO
+      - earnings
+      - dividend
+      - bull market
+      - bear market
+      - index
+      - indices
+
+  forex:
+    emoji: "💱"
+    display_name: "Foreign Exchange"
+    keywords:
+      - forex
+      - FX
+      - currency
+      - currencies
+      - dollar
+      - euro
+      - yen
+      - pound
+      - exchange rate
+      - USD
+      - EUR
+      - GBP
+      - JPY
+      - CNY
+      - central bank
+      - Federal Reserve
+      - ECB
+      - interest rate
+
+  commodity:
+    emoji: "🛢️"
+    display_name: "Commodities"
+    keywords:
+      - oil
+      - crude
+      - gold
+      - silver
+      - copper
+      - commodity
+      - commodities
+      - natural gas
+      - wheat
+      - corn
+      - soybean
+      - metal
+      - energy
+      - OPEC
+      - WTI
+      - Brent
+
+  macro:
+    emoji: "🌍"
+    display_name: "Macroeconomic"
+    keywords:
+      - GDP
+      - inflation
+      - unemployment
+      - economy
+      - economic
+      - recession
+      - growth
+      - trade war
+      - tariff
+      - fiscal policy
+      - monetary policy
+      - employment
+      - consumer price
+      - CPI
+      - PPI
+      - retail sales
+      - manufacturing
+      - PMI
+
+  crypto:
+    emoji: "₿"
+    display_name: "Cryptocurrency"
+    keywords:
+      - bitcoin
+      - cryptocurrency
+      - crypto
+      - blockchain
+      - ethereum
+      - BTC
+      - ETH
+      - altcoin
+      - DeFi
+      - NFT
+      - digital currency
+      - Coinbase
+      - Binance
+
+  corporate:
+    emoji: "🏢"
+    display_name: "Corporate News"
+    keywords:
+      - merger
+      - acquisition
+      - M&A
+      - CEO
+      - earnings report
+      - quarterly results
+      - bankruptcy
+      - layoff
+      - restructuring
+      - buyback
+      - corporate
+      - company
+      - firm
+      - business deal
+      - partnership
+
+# Region filters
+regions:
+  US:
+    - United States
+    - U.S.
+    - America
+    - Wall Street
+    - New York
+    - Federal Reserve
+    - Washington
+
+  Europe:
+    - Europe
+    - European Union
+    - EU
+    - UK
+    - Britain
+    - Germany
+    - France
+    - ECB
+    - London
+
+  Asia:
+    - Asia
+    - China
+    - Japan
+    - India
+    - Hong Kong
+    - Singapore
+    - Tokyo
+    - Beijing
+    - Shanghai
+
+  Global:
+    - global
+    - international
+    - worldwide
+    - world economy
+
+# Source weights (0-30)
+source_weights:
+  "New York Times": 30
+  "Financial Times": 30
+  "Wall Street Journal": 30
+  "Reuters": 28
+  "Bloomberg": 28
+  "CNBC": 26
+  "Yahoo Finance": 25
+  "MarketWatch": 25
+  "default": 15

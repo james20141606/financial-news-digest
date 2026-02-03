@@ -1,0 +1,46 @@
+name: Daily Financial News
+
+on:
+  schedule:
+    # 每天 8:00 AM EST (13:00 UTC)
+    - cron: '0 13 * * *'
+  workflow_dispatch:  # 允许手动触发
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Create .env file
+      run: |
+        echo "NEWSAPI_KEY=${{ secrets.NEWSAPI_KEY }}" >> .env
+        echo "FINNHUB_API_KEY=${{ secrets.FINNHUB_API_KEY }}" >> .env
+        echo "SMTP_SERVER=smtp.gmail.com" >> .env
+        echo "SMTP_PORT=587" >> .env
+        echo "SMTP_USERNAME=${{ secrets.SMTP_USERNAME }}" >> .env
+        echo "SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}" >> .env
+        echo "EMAIL_RECIPIENTS=${{ secrets.EMAIL_RECIPIENTS }}" >> .env
+        echo "SCHEDULE_CRON=0 8 * * *" >> .env
+
+    - name: Run news collection and email
+      run: python main.py
+
+    - name: Upload logs
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: logs
+        path: logs/
+        retention-days: 7

@@ -1,0 +1,102 @@
+# RSS Feed Sources
+rss_feeds:
+  - name: "New York Times Business"
+    url: "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+    category: "business"
+    weight: 30
+
+  - name: "Financial Times"
+    url: "https://www.ft.com/?format=rss"
+    category: "business"
+    weight: 30
+
+  - name: "Yahoo Finance"
+    url: "https://finance.yahoo.com/news/rssindex"
+    category: "stock"
+    weight: 25
+
+  - name: "Reuters Business"
+    url: "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best"
+    category: "business"
+    weight: 28
+
+  - name: "Wall Street Journal"
+    url: "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"
+    category: "business"
+    weight: 30
+
+  - name: "Bloomberg Markets"
+    url: "https://www.bloomberg.com/feed/podcast/bloomberg-markets.xml"
+    category: "stock"
+    weight: 28
+
+  - name: "MarketWatch"
+    url: "http://feeds.marketwatch.com/marketwatch/topstories/"
+    category: "stock"
+    weight: 25
+
+  - name: "CNBC Top News"
+    url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+    category: "stock"
+    weight: 26
+
+  - name: "Forex Factory"
+    url: "https://www.forexfactory.com/news.xml"
+    category: "forex"
+    weight: 20
+
+# NewsAPI Configuration
+newsapi:
+  enabled: true
+  sources: "bloomberg,financial-times,the-wall-street-journal,reuters"
+  categories: "business"
+  country: "us"
+  max_results: 20
+
+# Finnhub Configuration
+finnhub:
+  enabled: true
+  categories: ["general", "forex", "crypto", "merger"]
+  max_results: 10
+
+# Processing Configuration
+processing:
+  # Deduplication
+  dedup:
+    title_similarity_threshold: 0.85
+    time_window_hours: 24
+
+  # Filtering
+  filter:
+    min_importance_score: 40
+    max_articles_per_category: 5
+    min_content_length: 100
+
+  # Scoring weights
+  scoring:
+    source_weight: 30
+    keyword_match: 30
+    timeliness: 20
+    content_length: 10
+    has_image: 10
+
+# Email Configuration
+email:
+  subject: "📰 Daily Financial News Digest - {date}"
+  from_name: "Financial News Bot"
+  max_summary_length: 200
+  include_images: true
+
+# Scheduler Configuration
+scheduler:
+  timezone: "America/New_York"
+  retry_on_failure: true
+  max_retries: 3
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/finnews.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
